@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CAMPUS FIT STORE | 대학생 스펙 맞춤 패션 스토어 & 룩북</title>
+  <style>
+    /* ==========================================================================
+       1. FASHION E-COMMERCE EDITORIAL TOKENS (29CM / MUSINSA / SSENSE MOOD)
+       ========================================================================== */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F7F7F7;
+      --bg-card: #FFFFFF;
+      --text-primary: #0F0F0F;
+      --text-secondary: #555555;
+      --text-muted: #999999;
+      --accent-red: #FF3B30;
+      --accent-red-bg: #FFF1F0;
+      --accent-black: #0F0F0F;
+      --border: #E8E8E8;
+      --border-dark: #D0D0D0;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.16);
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.48;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       2. TOP PROMO MARQUEE & FASHION STORE NAVIGATION HEADER
+       ========================================================================== */
+    .promo-ticker {
+      background: #0F0F0F;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid #222;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 42px;
+      animation: tickerSlide 24s linear infinite;
+    }
+
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-logo-main {
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.05em;
+      color: var(--text-primary);
+    }
+
+    .brand-logo-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .gnb-tabs {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .gnb-tabs {
+        display: flex;
+      }
+    }
+
+    .gnb-btn {
+      background: none;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .gnb-btn:hover,
+    .gnb-btn.active {
+      color: var(--text-primary);
+    }
+
+    .gnb-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--text-primary);
+    }
+
+    .my-fit-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .my-fit-status:hover {
+      border-color: var(--text-primary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-red);
+    }
+
+    .status-text {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .progress-line {
+      height: 2px;
+      width: 100%;
+      background: #F0F0F0;
+    }
+
+    .progress-line-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--text-primary);
+      transition: width 0.45s var(--ease-out);
+    }
+
+    /* ==========================================================================
+       3. MAIN CONTAINER & EDITORIAL TRANSITIONS
+       ========================================================================== */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 100px;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 20px 16px 88px;
+      }
+    }
+
+    .step-section {
+      display: none;
+      animation: pageReveal 0.45s var(--ease-out) forwards;
+    }
+
+    .step-section.active {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .editorial-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .editorial-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      .editorial-title {
+        font-size: 1.45rem;
+      }
+    }
+
+    .editorial-sub {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       STEP 1: FASHION CAMPAIGN HERO & 4 SEASON LOOKBOOK CARDS
+       ========================================================================== */
+    .campaign-hero {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 230px;
+      margin-bottom: 24px;
+      background: #111;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+    }
+
+    @media (max-width: 640px) {
+      .campaign-hero {
+        height: 190px;
+        padding: 0 20px;
+      }
+    }
+
+    .campaign-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.58;
+    }
+
+    .campaign-hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      max-width: 540px;
+    }
+
+    .campaign-badge {
+      display: inline-block;
+      background: #fff;
+      color: #0F0F0F;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .campaign-hero h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .campaign-hero h1 {
+        font-size: 1.3rem;
+      }
+    }
+
+    .campaign-hero p {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .season-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .season-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #111;
+      height: 360px;
+      overflow: hidden;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+    }
+
+    @media (max-width: 640px) {
+      .season-card {
+        height: 270px;
+      }
+    }
+
+    .season-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .season-card.selected {
+      outline: 2.5px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    .season-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .season-card:hover .season-bg-img {
+      transform: scale(1.06);
+    }
+
+    .season-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.25) 100%);
+      color: #fff;
+    }
+
+    .season-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .season-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .season-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0F0F0F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      transition: transform 0.25s ease;
+    }
+
+    .season-card:hover .season-arrow {
+      transform: translateX(3px);
+    }
+
+    .season-name {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .season-sub {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ==========================================================================
+       STEP 2: VIRTUAL FITTING ROOM (iOS 3D WHEEL + REALISTIC BODY MORPHING)
+       ========================================================================== */
+    .spec-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 880px) {
+      .spec-layout {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .wheel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gender-toggle {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-secondary);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 24px;
+    }
+
+    .gender-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gender-btn.active {
+      background: #0F0F0F;
+      color: #FFFFFF;
+    }
+
+    .wheels-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .wheel-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wheel-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 100%;
+      height: 242px;
+      background: #F5F5F7;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E5E5EA;
+      perspective: 600px;
+    }
+
+    .wheel-highlight {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      right: 10px;
+      height: 44px;
+      transform: translateY(-50%);
+      background: #FFFFFF;
+      border-radius: 11px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wheel-fade-top,
+    .wheel-fade-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 82px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .wheel-fade-top {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(245, 245, 247, 0.96) 15%, rgba(245, 245, 247, 0) 100%);
+    }
+
+    .wheel-fade-bottom {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(245, 245, 247, 0.96) 15%, rgba(245, 245, 247, 0) 100%);
+    }
+
+    .wheel-scroller {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 99px 0;
+      transform-style: preserve-3d;
+    }
+
+    .wheel-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wheel-item {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      scroll-snap-align: center;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #A1A1AA;
+      cursor: pointer;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    .wheel-item.selected {
+      color: #0F0F0F;
+      font-weight: 900;
+      font-size: 1.28rem;
+    }
+
+    .wheel-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .spec-preview-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .avatar-stage {
+      background: #FAFAFA;
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 255px;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .height-ruler-lines {
+      position: absolute;
+      inset: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .ruler-line {
+      border-bottom: 1px dashed #D4D4D8;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #A1A1AA;
+      text-align: right;
+      padding-bottom: 2px;
+    }
+
+    .human-svg {
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .human-svg path,
+    .human-svg circle,
+    .human-svg ellipse {
+      transition: d 0.25s var(--ease-out), cy 0.25s var(--ease-out), rx 0.25s var(--ease-out);
+    }
+
+    .spec-badge-group {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .fit-tag {
+      background: #0F0F0F;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+
+    .fit-tag.accent {
+      background: var(--accent-red);
+    }
+
+    .fit-advice-box {
+      background: var(--bg-secondary);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .fit-advice-box strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       STEP 3: STYLE CURATION GRID
+       ========================================================================== */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .style-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .style-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-out);
+      text-align: left;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .style-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .style-card.selected {
+      border-color: #0F0F0F;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .style-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    .style-thumb-wrap::after {
+      content: "PIN IT";
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15, 15, 15, 0.78);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.25s ease;
+    }
+
+    .style-card:hover .style-thumb-wrap::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .style-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .style-card:hover .style-thumb-wrap img {
+      transform: scale(1.05);
+    }
+
+    .style-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+      color: var(--text-primary);
+    }
+
+    .style-keywords {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .style-check {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #0F0F0F;
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .style-card.selected .style-check {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       STEP 4: REAL FASHION STORE PRODUCT GRID + DUAL SEARCH SIDEBAR
+       ========================================================================== */
+    .store-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill.active {
+      background: #0F0F0F;
+      color: #fff;
+      border-color: #0F0F0F;
+    }
+
+    .sort-select {
+      padding: 7px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .curator-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 980px) {
+      .curator-workspace {
+        grid-template-columns: 2.1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* 실제 쇼핑몰 2~3열 상품 그리드 */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 14px;
+    }
+
+    @media (min-width: 720px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px 16px;
+      }
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .product-card.picked .product-thumb-box {
+      outline: 2.5px solid var(--accent-red);
+      outline-offset: 2px;
+    }
+
+    .product-thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #F4F4F5;
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .product-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .product-card:hover .product-photo {
+      transform: scale(1.05);
+    }
+
+    .product-badge-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 15, 15, 0.85);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    .product-wish-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0F0F0F;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .product-wish-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .product-wish-btn.saved {
+      background: var(--accent-red);
+      color: #fff;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .product-brand {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .product-name {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.38;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-top: 3px;
+    }
+
+    .discount-rate {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--accent-red);
+    }
+
+    .final-price {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .product-fit-chip {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #333;
+      background: #F4F4F5;
+      padding: 3px 7px;
+      border-radius: 3px;
+      width: fit-content;
+    }
+
+    .product-stats {
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 우측: 브랜드 검색 + 원하는 의류 자유 묘사 사이드바 */
+    .search-sidebar {
+      background: #FAFAFA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      position: sticky;
+      top: 86px;
+    }
+
+    .search-sidebar-title {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .search-sidebar-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .dual-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-box label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .custom-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-dark);
+      background: #FFFFFF;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease;
+    }
+
+    .custom-input:focus {
+      outline: none;
+      border-color: #0F0F0F;
+    }
+
+    .brand-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .chip-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: #0F0F0F;
+      color: #0F0F0F;
+    }
+
+    .search-action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       COMMUNITY & SPEC-MATCHED REVIEW LOUNGE
+       ========================================================================== */
+    .community-section {
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 2px solid #0F0F0F;
+    }
+
+    .community-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: #0F0F0F;
+      color: #fff;
+      border-color: #0F0F0F;
+    }
+
+    .review-composer {
+      background: #FAFAFA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .composer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .my-spec-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent-red);
+      background: var(--accent-red-bg);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .composer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .composer-grid {
+        grid-template-columns: 160px 1fr auto;
+      }
+    }
+
+    .review-feed {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .review-feed {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-card.similar-spec {
+      border-left: 3.5px solid var(--accent-red);
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0F0F0F;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .reviewer-name {
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .reviewer-spec {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .match-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #F4F4F5;
+      color: #111;
+    }
+
+    .review-item-ref {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: #F7F7F7;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .review-text {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .review-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .like-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .like-btn.liked {
+      border-color: var(--accent-red);
+      background: var(--accent-red-bg);
+      color: var(--accent-red);
+    }
+
+    /* ==========================================================================
+       BUTTONS & PRODUCT DETAIL PAGE (PDP) MODAL
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-xs);
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #0F0F0F;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2B2B2B;
+    }
+
+    .btn-accent {
+      background: var(--accent-red);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #E02D22;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #0F0F0F;
+      border: 1px solid var(--border-dark);
+    }
+
+    .btn-secondary:hover {
+      background: #F7F7F7;
+    }
+
+    .step-nav-footer {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 680px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUpModal 0.3s var(--ease-out);
+    }
+
+    @media (min-width: 680px) {
+      .modal-sheet {
+        border-radius: 16px;
+        padding: 28px;
+      }
+    }
+
+    @keyframes slideUpModal {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .close-modal-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 620px) {
+      .pdp-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .pdp-img-wrap {
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      background: #F4F4F5;
+      aspect-ratio: 3 / 4;
+    }
+
+    .pdp-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.76rem;
+      text-align: center;
+    }
+
+    .size-table th,
+    .size-table td {
+      border: 1px solid var(--border);
+      padding: 7px 4px;
+    }
+
+    .size-table th {
+      background: #F7F7F7;
+      font-weight: 800;
+    }
+
+    .size-table tr.rec-row {
+      background: var(--accent-red-bg);
+      font-weight: 800;
+      color: var(--accent-red);
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li::before {
+      content: "▪ ";
+      color: #0F0F0F;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0F0F0F;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.3s var(--ease-out);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       FASHION STORE TOP TICKER & GNB HEADER
+       ======================================================================== -->
+  <div class="promo-ticker">
+    <div class="ticker-track">
+      <span>CAMPUS FIT CURATION — 내 신체 스펙 기반 실시간 사이즈 & 룩북 매칭</span>
+      <span>•</span>
+      <span>2026 대학생 개강 · 캠퍼스 에디토리얼 셀렉션</span>
+      <span>•</span>
+      <span>나와 비슷한 키·몸무게 학우들의 리얼 착장 리뷰 라운지 오픈</span>
+      <span>•</span>
+      <span>CAMPUS FIT CURATION — 내 신체 스펙 기반 실시간 사이즈 & 룩북 매칭</span>
+      <span>•</span>
+      <span>2026 대학생 개강 · 캠퍼스 에디토리얼 셀렉션</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-logo" onclick="goToStep(1)">
+        <span class="brand-logo-main">CAMPUS FIT</span>
+        <span class="brand-logo-sub">STORE & LOOKBOOK</span>
+      </div>
+
+      <nav class="gnb-tabs">
+        <button class="gnb-btn active" id="stepNav1" onclick="goToStep(1)">01 SEASON</button>
+        <button class="gnb-btn" id="stepNav2" onclick="goToStep(2)">02 BODY SPEC</button>
+        <button class="gnb-btn" id="stepNav3" onclick="goToStep(3)">03 MOOD</button>
+        <button class="gnb-btn" id="stepNav4" onclick="goToStep(4)">04 SHOP & REVIEW</button>
+      </nav>
+
+      <div class="my-fit-status" onclick="goToStep(2)" title="클릭해서 내 신체 스펙 수정">
+        <span class="status-dot"></span>
+        <span class="status-text" id="topSpecSummary">봄 · 172cm / 65kg · #캐주얼</span>
+      </div>
+    </div>
+    <div class="progress-line">
+      <div class="progress-line-fill" id="progressLineFill"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         STEP 1: SEASON EDITORIAL CAMPAIGN
+         ====================================================================== -->
+    <section class="step-section active" id="step1">
+      <div class="campaign-hero">
+        <img
+          src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1200&q=80"
+          alt="캠퍼스 패션 스토어 배너"
+        />
+        <div class="campaign-hero-content">
+          <span class="campaign-badge">2026 CAMPUS LOOKBOOK</span>
+          <h1>내 신체 스펙에 딱 떨어지는<br/>계절별 캠퍼스 스타일 큐레이션</h1>
+          <p>원하는 시즌 화보를 선택하면 가상 피팅룸에서 내 체형에 맞는 핏과 사이즈를 계산해 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="editorial-head">
+        <div>
+          <span class="eyebrow-tag">STEP 01 · SELECT SEASON</span>
+          <h2 class="editorial-title">SEASON CAMPAIGN</h2>
+          <p class="editorial-sub">시즌 룩북을 터치하면 신체 스펙 피팅룸으로 바로 이동합니다.</p>
+        </div>
+      </div>
+
+      <div class="season-grid">
+        <button class="season-card" data-season="spring" onclick="selectSeason('spring')">
+          <img
+            class="season-bg-img"
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"
+            alt="봄 컬렉션"
+          />
+          <div class="season-overlay">
+            <div class="season-top-row">
+              <span class="season-tag">10°C ~ 19°C</span>
+              <span class="season-arrow">→</span>
+            </div>
+            <div>
+              <div class="season-name">SPRING</div>
+              <div class="season-sub">개강 셔츠 · 블레이저 · 가벼운 아우터</div>
+            </div>
+          </div>
+        </button>
+
+        <button class="season-card" data-season="summer" onclick="selectSeason('summer')">
+          <img
+            class="season-bg-img"
+            src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=80"
+            alt="여름 컬렉션"
+          />
+          <div class="season-overlay">
+            <div class="season-top-row">
+              <span class="season-tag">23°C ~ 32°C</span>
+              <span class="season-arrow">→</span>
+            </div>
+            <div>
+              <div class="season-name">SUMMER</div>
+              <div class="season-sub">쿨링 티셔츠 · 버뮤다 · 린넨 셋업</div>
+            </div>
+          </div>
+        </button>
+
+        <button class="season-card" data-season="autumn" onclick="selectSeason('autumn')">
+          <img
+            class="season-bg-img"
+            src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80"
+            alt="가을 컬렉션"
+          />
+          <div class="season-overlay">
+            <div class="season-top-row">
+              <span class="season-tag">11°C ~ 20°C</span>
+              <span class="season-arrow">→</span>
+            </div>
+            <div>
+              <div class="season-name">AUTUMN</div>
+              <div class="season-sub">니트웨어 · 바시티 자켓 · 스웨이드</div>
+            </div>
+          </div>
+        </button>
+
+        <button class="season-card" data-season="winter" onclick="selectSeason('winter')">
+          <img
+            class="season-bg-img"
+            src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80"
+            alt="겨울 컬렉션"
+          />
+          <div class="season-overlay">
+            <div class="season-top-row">
+              <span class="season-tag">-5°C ~ 6°C</span>
+              <span class="season-arrow">→</span>
+            </div>
+            <div>
+              <div class="season-name">WINTER</div>
+              <div class="season-sub">푸퍼 숏패딩 · 핸드메이드 코트</div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 2: VIRTUAL FITTING ROOM (iOS 3D WHEEL + MORPHING SILHOUETTE)
+         ====================================================================== -->
+    <section class="step-section" id="step2">
+      <div class="editorial-head">
+        <div>
+          <span class="eyebrow-tag">STEP 02 · VIRTUAL FITTING ROOM</span>
+          <h2 class="editorial-title">MY BODY SPEC</h2>
+          <p class="editorial-sub">스크롤 휠을 굴려 키와 몸무게를 맞추면 체형 실루엣과 추천 사이즈가 실시간 반영됩니다.</p>
+        </div>
+      </div>
+
+      <div class="spec-layout">
+        <div class="wheel-card">
+          <div class="gender-toggle">
+            <button class="gender-btn active" data-gender="unisex" onclick="selectGender('unisex')">UNISEX 표준</button>
+            <button class="gender-btn" data-gender="male" onclick="selectGender('male')">MEN 남성</button>
+            <button class="gender-btn" data-gender="female" onclick="selectGender('female')">WOMEN 여성</button>
+          </div>
+
+          <div class="wheels-container">
+            <div class="wheel-column">
+              <div class="wheel-label">HEIGHT (CM)</div>
+              <div class="wheel-wrapper">
+                <div class="wheel-highlight"></div>
+                <div class="wheel-fade-top"></div>
+                <div class="wheel-scroller" id="heightWheel"></div>
+                <div class="wheel-fade-bottom"></div>
+              </div>
+              <div class="wheel-hint">↕ 드래그 또는 마우스 휠</div>
+            </div>
+
+            <div class="wheel-column">
+              <div class="wheel-label">WEIGHT (KG)</div>
+              <div class="wheel-wrapper">
+                <div class="wheel-highlight"></div>
+                <div class="wheel-fade-top"></div>
+                <div class="wheel-scroller" id="weightWheel"></div>
+                <div class="wheel-fade-bottom"></div>
+              </div>
+              <div class="wheel-hint">↕ 드래그 또는 마우스 휠</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-preview-card">
+          <div class="avatar-stage">
+            <div class="height-ruler-lines">
+              <div class="ruler-line">190cm</div>
+              <div class="ruler-line">175cm</div>
+              <div class="ruler-line">160cm</div>
+              <div class="ruler-line">145cm</div>
+            </div>
+
+            <svg class="human-svg" id="humanSilhouette" width="150" height="205" viewBox="0 0 150 205" fill="none">
+              <defs>
+                <linearGradient id="bodyGrad" x1="75" y1="15" x2="75" y2="195" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0F0F0F" />
+                  <stop offset="100%" stop-color="#404040" />
+                </linearGradient>
+              </defs>
+              <ellipse id="svgShadow" cx="75" cy="196" rx="28" ry="4.5" fill="rgba(0,0,0,0.12)" />
+              <circle id="svgHead" cx="75" cy="30" r="11.5" fill="url(#bodyGrad)" />
+              <path id="svgNeck" d="M70 40 L80 40 L81 48 L69 48 Z" fill="url(#bodyGrad)" />
+              <path id="svgTorsoPath" d="" fill="url(#bodyGrad)" />
+              <path id="svgLeftArmPath" d="" stroke="url(#bodyGrad)" stroke-width="8.5" stroke-linecap="round" />
+              <path id="svgRightArmPath" d="" stroke="url(#bodyGrad)" stroke-width="8.5" stroke-linecap="round" />
+              <path id="svgLeftLegPath" d="" stroke="url(#bodyGrad)" stroke-width="10.5" stroke-linecap="round" />
+              <path id="svgRightLegPath" d="" stroke="url(#bodyGrad)" stroke-width="10.5" stroke-linecap="round" />
+            </svg>
+
+            <div class="spec-badge-group">
+              <span class="fit-tag" id="specSummaryBadge">172cm · 65kg</span>
+              <span class="fit-tag accent" id="bodyTypeBadge">표준 밸런스 체형</span>
+            </div>
+          </div>
+
+          <div class="fit-advice-box">
+            <strong>STYLIST FIT NOTE</strong>
+            <span id="fitAdviceText">세미 오버핏 상의와 스트레이트 팬츠 조합이 가장 비율이 좋아 보이는 황금 밸런스 체형입니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button class="btn btn-secondary" onclick="goToStep(1)">← SEASON</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">NEXT: STYLE MOOD →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 3: STYLE MOOD SELECTION
+         ====================================================================== -->
+    <section class="step-section" id="step3">
+      <div class="editorial-head">
+        <div>
+          <span class="eyebrow-tag">STEP 03 · STYLE CURATION</span>
+          <h2 class="editorial-title">SELECT YOUR MOOD</h2>
+          <p class="editorial-sub">추구하는 스타일 무드를 선택하면 스토어 셀렉션이 맞춤 필터링됩니다.</p>
+        </div>
+      </div>
+
+      <div class="style-grid">
+        <button class="style-card" data-style="casual" onclick="selectStyle('casual')">
+          <span class="style-check">✓</span>
+          <div class="style-thumb-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=700&q=85"
+              alt="캠퍼스 캐주얼 핀터레스트 룩"
+              onerror="this.src='https://placehold.co/600x750/F4F4F5/111111?text=CAMPUS+CASUAL'"
+            />
+          </div>
+          <div>
+            <div class="style-title">CAMPUS CASUAL · 캠퍼스 캐주얼</div>
+            <div class="style-keywords">옥스포드 셔츠, 데님, 맨투맨 등 깔끔한 개강 데일리 정석</div>
+          </div>
+        </button>
+
+        <button class="style-card" data-style="street" onclick="selectStyle('street')">
+          <span class="style-check">✓</span>
+          <div class="style-thumb-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=700&q=85"
+              alt="스트릿 힙합 핀터레스트 룩"
+              onerror="this.src='https://placehold.co/600x750/F4F4F5/111111?text=STREET+STYLE'"
+            />
+          </div>
+          <div>
+            <div class="style-title">STREET / HIPHOP · 스트릿</div>
+            <div class="style-keywords">와이드 핏, 그래픽 후드, 바시티 자켓, 볼드한 실루엣</div>
+          </div>
+        </button>
+
+        <button class="style-card" data-style="innocent" onclick="selectStyle('innocent')">
+          <span class="style-check">✓</span>
+          <div class="style-thumb-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85"
+              alt="청순 미니멀 핀터레스트 룩"
+              onerror="this.src='https://placehold.co/600x750/F4F4F5/111111?text=MINIMAL+SOFT'"
+            />
+          </div>
+          <div>
+            <div class="style-title">MINIMAL / SOFT · 청순 미니멀</div>
+            <div class="style-keywords">부드러운 니트, 가디건, 슬랙스, 단정하고 여리여리한 무드</div>
+          </div>
+        </button>
+
+        <button class="style-card" data-style="gorpcore" onclick="selectStyle('gorpcore')">
+          <span class="style-check">✓</span>
+          <div class="style-thumb-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=85"
+              alt="고프코어 바람막이 착용 모델 화보"
+              onerror="this.src='https://placehold.co/600x750/F4F4F5/111111?text=GORPCORE+OUTDOOR'"
+            />
+          </div>
+          <div>
+            <div class="style-title">GORPCORE · 고프코어</div>
+            <div class="style-keywords">바람막이 쉘 자켓, 나일론 파라슈트 팬츠, 아웃도어 기능성</div>
+          </div>
+        </button>
+
+        <button class="style-card" data-style="amekaji" onclick="selectStyle('amekaji')">
+          <span class="style-check">✓</span>
+          <div class="style-thumb-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=85"
+              alt="아메카지 빈티지 핀터레스트 룩"
+              onerror="this.src='https://placehold.co/600x750/F4F4F5/111111?text=AMEKAJI+VINTAGE'"
+            />
+          </div>
+          <div>
+            <div class="style-title">AMEKAJI · 아메카지 빈티지</div>
+            <div class="style-keywords">워크자켓, 치노 팬츠, 워싱 코튼의 클래식 빈티지</div>
+          </div>
+        </button>
+
+        <button class="style-card" data-style="preppy" onclick="selectStyle('preppy')">
+          <span class="style-check">✓</span>
+          <div class="style-thumb-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85"
+              alt="프레피 아이비 핀터레스트 룩"
+              onerror="this.src='https://placehold.co/600x750/F4F4F5/111111?text=PREPPY+IVY'"
+            />
+          </div>
+          <div>
+            <div class="style-title">PREPPY / IVY · 프레피룩</div>
+            <div class="style-keywords">니트 베스트, 블레이저, 로퍼, 지적인 하이틴 캠퍼스룩</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="step-nav-footer">
+        <button class="btn btn-secondary" onclick="goToStep(2)">← BODY SPEC</button>
+        <button class="btn btn-accent" onclick="goToStep(4)">SHOP CURATED ITEMS →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 4: REAL FASHION STORE PRODUCT FEED + DUAL SEARCH + REVIEWS
+         ====================================================================== -->
+    <section class="step-section" id="step4">
+      <div class="editorial-head">
+        <div>
+          <span class="eyebrow-tag">CURATED FOR YOUR SPEC</span>
+          <h2 class="editorial-title" id="resultTitle">SPRING · CAMPUS CASUAL SELECTION</h2>
+          <p class="editorial-sub" id="resultSubtitle">내 스펙(172cm / 65kg) 기준 추천 사이즈와 실측 핏이 적용된 스토어 상품입니다.</p>
+        </div>
+      </div>
+
+      <!-- 실제 의류 쇼핑몰 카테고리 & 정렬 바 -->
+      <div class="store-toolbar">
+        <div class="cat-filter-group">
+          <button class="cat-pill active" data-cat="ALL" onclick="filterCategory('ALL')">ALL 전체</button>
+          <button class="cat-pill" data-cat="OUTER" onclick="filterCategory('OUTER')">OUTER 아우터</button>
+          <button class="cat-pill" data-cat="TOP" onclick="filterCategory('TOP')">TOP 상의</button>
+          <button class="cat-pill" data-cat="SET" onclick="filterCategory('SET')">SET-UP 코디세트</button>
+        </div>
+        <select class="sort-select" id="sortSelect" onchange="renderOutfits()">
+          <option value="match">스펙·취향 일치순</option>
+          <option value="popular">실시간 인기순</option>
+          <option value="priceAsc">낮은 가격순</option>
+        </select>
+      </div>
+
+      <div class="curator-workspace">
+        <!-- 좌측: 실제 의류 스토어 상품 그리드 -->
+        <div>
+          <div class="product-grid" id="outfitGrid"></div>
+        </div>
+
+        <!-- 우측: 브랜드 검색창 + 원하는 의류 자유 서술 검색창 -->
+        <aside class="search-sidebar">
+          <div class="search-sidebar-title">CUSTOM ITEM FINDER</div>
+          <p class="search-sidebar-sub">찾는 브랜드나 원하는 옷의 핏·디테일을 직접 적어보세요.</p>
+
+          <div class="dual-input-group">
+            <div class="input-box">
+              <label for="brandSearchInput">BRAND SEARCH · 원하는 브랜드 입력</label>
+              <input
+                type="text"
+                id="brandSearchInput"
+                class="custom-input"
+                placeholder="예: 무신사 스탠다드, 노스페이스, 폴로..."
+                oninput="applyCustomSearch()"
+              />
+              <div class="brand-chips">
+                <button type="button" class="chip-btn" onclick="quickFillBrand('MUSINSA STANDARD')">무신사스탠다드</button>
+                <button type="button" class="chip-btn" onclick="quickFillBrand('THE NORTH FACE')">노스페이스</button>
+                <button type="button" class="chip-btn" onclick="quickFillBrand('COVERNAT')">커버낫</button>
+                <button type="button" class="chip-btn" onclick="quickFillBrand('POLO')">폴로</button>
+                <button type="button" class="chip-btn" onclick="quickFillBrand('DUNST')">던스트</button>
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label for="wishDescInput">STYLE REQUEST · 원하는 의류 자유 묘사</label>
+              <textarea
+                id="wishDescInput"
+                rows="3"
+                class="custom-input"
+                placeholder="예: 어깨가 넓어 보이는 크롭 바람막이, 통학할 때 편한 와이드 데님..."
+                oninput="applyCustomSearch()"
+              ></textarea>
+            </div>
+
+            <div class="search-action-row">
+              <button type="button" class="btn btn-accent" style="flex:1; padding:11px;" onclick="createCustomWishCard()">
+                + 내 조건 상품 생성
+              </button>
+              <button type="button" class="btn btn-secondary" style="padding:11px 14px;" onclick="resetSearchFilters()">
+                초기화
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ====================================================================
+           SPEC-MATCHED STYLE SNAP & REVIEW LOUNGE
+           ==================================================================== -->
+      <div class="community-section">
+        <div class="community-header">
+          <div>
+            <span class="eyebrow-tag">REAL FIT REVIEWS · 스펙 일치 후기</span>
+            <h3 class="editorial-title" style="font-size:1.4rem;">나와 비슷한 체형·취향 구매자 리얼 리뷰</h3>
+            <p class="editorial-sub">내 스펙(±5cm / ±6kg)과 같은 스타일을 선택한 대학생들의 실착 사이즈와 핏 후기입니다.</p>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all" onclick="filterReviews('all')">전체 후기</button>
+            <button class="filter-tab" data-filter="spec" onclick="filterReviews('spec')">📏 비슷한 스펙만</button>
+            <button class="filter-tab" data-filter="style" onclick="filterReviews('style')">🎨 같은 취향만</button>
+          </div>
+        </div>
+
+        <div class="review-composer">
+          <div class="composer-top">
+            <span style="font-weight:900; font-size:0.92rem;">WRITE A FIT REVIEW · 내 스펙 코디 공유</span>
+            <span class="my-spec-tag" id="composerSpecBadge">내 스펙: 172cm · 65kg · 캠퍼스 캐주얼</span>
+          </div>
+          <div class="composer-grid">
+            <input type="text" id="reviewNickname" class="custom-input" placeholder="닉네임 (예: 공대생룩)" maxlength="12" />
+            <input type="text" id="reviewContent" class="custom-input" placeholder="선택한 옷의 사이즈감이나 나만의 코디 팁을 공유해주세요!" />
+            <button type="button" class="btn btn-primary" onclick="submitReview()">리뷰 등록</button>
+          </div>
+        </div>
+
+        <div class="review-feed" id="reviewFeed"></div>
+      </div>
+
+      <div class="step-nav-footer">
+        <button class="btn btn-secondary" onclick="goToStep(3)">← STYLE MOOD</button>
+        <button class="btn btn-secondary" onclick="goToStep(1)">FIRST PAGE ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PRODUCT DETAIL PAGE (PDP) MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeDetailModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.74rem; font-weight:800; color:#555;" id="modalBrand">BRAND</div>
+          <h3 style="font-size:1.2rem; font-weight:900; margin-top:2px;" id="modalTitle">상품명</h3>
+        </div>
+        <button class="close-modal-btn" onclick="closeDetailModal()">✕</button>
+      </div>
+
+      <div class="pdp-grid">
+        <div class="pdp-img-wrap" id="modalVisual"></div>
+
+        <div>
+          <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:10px;">
+            <span style="font-size:1.2rem; font-weight:900; color:#FF3B30;" id="modalDiscount">20%</span>
+            <span style="font-size:1.25rem; font-weight:900;" id="modalPrice">79,800원</span>
+            <span style="font-size:0.82rem; color:#999; text-decoration:line-through;" id="modalOrigPrice">99,000원</span>
+          </div>
+
+          <div style="background:#FFF1F0; border:1px solid #FFCCC7; padding:10px 12px; border-radius:6px; font-size:0.8rem; margin-bottom:12px;">
+            <strong style="color:#FF3B30;" id="modalRecBadge">172cm · 65kg 추천: L (100)</strong>
+            <div style="color:#555; margin-top:2px;" id="modalFitSub">세미 오버핏 · 적정 기온 10°C ~ 19°C</div>
+          </div>
+
+          <div style="font-size:0.76rem; font-weight:800; margin-bottom:4px;">실측 사이즈 가이드 (cm)</div>
+          <table class="size-table" id="modalSizeTable"></table>
+
+          <div style="font-size:0.76rem; font-weight:800; margin-top:10px;">DETAIL & FABRIC</div>
+          <ul class="detail-list" id="modalDetailsList"></ul>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:18px;">
+        <button class="btn btn-accent" style="flex:1;" id="modalSelectBtn" onclick="togglePickFromModal()">
+          ♥ 위시리스트 담고 스펙 리뷰 공유하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast" id="toastMsg">알림 메시지</div>
+
+  <!-- ========================================================================
+       JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    /* 1. APP STATE */
+    const state = {
+      step: 1,
+      season: 'spring',
+      gender: 'unisex',
+      height: 172,
+      weight: 65,
+      style: 'casual',
+      categoryFilter: 'ALL',
+      pickedOutfitId: null,
+      activeModalItem: null,
+      reviewFilter: 'all',
+      customCreatedItems: []
+    };
+
+    const seasonLabels = {
+      spring: { name: 'SPRING', kr: '봄', temp: '10°C ~ 19°C' },
+      summer: { name: 'SUMMER', kr: '여름', temp: '23°C ~ 32°C' },
+      autumn: { name: 'AUTUMN', kr: '가을', temp: '11°C ~ 20°C' },
+      winter: { name: 'WINTER', kr: '겨울', temp: '-5°C ~ 6°C' }
+    };
+
+    const styleLabels = {
+      casual: '캠퍼스 캐주얼',
+      street: '스트릿',
+      innocent: '청순 미니멀',
+      gorpcore: '고프코어',
+      amekaji: '아메카지',
+      preppy: '프레피룩'
+    };
+
+    /* 2. FASHION E-COMMERCE PRODUCT CATALOG */
+    const outfitCatalog = [
+      // SPRING
+      {
+        id: 'sp-1', season: 'spring', style: 'casual', category: 'SET',
+        brand: 'MUSINSA STANDARD',
+        name: '릴렉스드 옥스포드 셔츠 & 와이드 데님 셋업',
+        discount: '20%', priceNum: 79800, price: '79,800원', origPrice: '99,800원', likes: 1420,
+        img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '세미 오버핏', material: '고밀도 코튼 100%',
+        details: ['환절기 소매를 걷어 입기 좋은 탄탄한 옥스포드 원단', '하체 체형을 보완하는 스트레이트 와이드 핏 데님', '백팩·메신저백 어디에나 매치하기 쉬운 개강 정석 코디']
+      },
+      {
+        id: 'sp-2', season: 'spring', style: 'street', category: 'OUTER',
+        brand: 'COVERNAT',
+        name: '어센틱 로고 헤비웨이트 투웨이 후드집업',
+        discount: '15%', priceNum: 84150, price: '84,150원', origPrice: '99,000원', likes: 2190,
+        img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '드롭숄더 루즈핏', material: '쭈리 코튼 460g',
+        details: ['어깨선이 자연스럽게 떨어져 상체 프레임이 돋보이는 패턴', '투웨이 지퍼 적용으로 밑단을 열어 레이어드 연출 가능', '장시간 강의실 착석에도 무릎·팔꿈치 늘어남 최소화']
+      },
+      {
+        id: 'sp-3', season: 'spring', style: 'innocent', category: 'TOP',
+        brand: 'SINOON',
+        name: '소프트 파스텔 부클 크롭 가디건',
+        discount: '10%', priceNum: 88200, price: '88,200원', origPrice: '98,000원', likes: 1840,
+        img: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '여리여리 크롭핏', material: '코튼·레이온 혼방 니트',
+        details: ['허리선이 높게 잡혀 다리가 길어 보이는 세미 크롭 기장', '부드러운 터치감으로 단독 착용해도 까슬거림 없는 원사', '벚꽃 캠퍼스 스냅샷에 화사하게 어울리는 아이보리 톤']
+      },
+      {
+        id: 'sp-4', season: 'spring', style: 'gorpcore', category: 'OUTER',
+        brand: 'THE NORTH FACE',
+        name: '노벨티 립스탑 윈드브레이커 자켓',
+        discount: '12%', priceNum: 139900, price: '139,900원', origPrice: '159,000원', likes: 3120,
+        img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '스트링 조절 루즈핏', material: '립스탑 발수 나일론',
+        details: ['밑단 스트링 스토퍼로 키에 맞춰 기장을 자유롭게 조절 가능', '갑작스러운 봄비와 바람을 막아주는 생활 발수 코팅', '가벼운 무게감으로 일교차 큰 날 가방에 휴대 용이']
+      },
+      {
+        id: 'sp-5', season: 'spring', style: 'amekaji', category: 'OUTER',
+        brand: 'UNIFORM BRIDGE',
+        name: '퍼티그 4포켓 워크 자켓 (OLIVE)',
+        discount: '25%', priceNum: 96750, price: '96,750원', origPrice: '129,000원', likes: 980,
+        img: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '클래식 레귤러핏', material: '바이오 워싱 트윌 코튼',
+        details: ['빈티지 밀리터리 기반의 4포켓 수납력', '세탁 후 수축을 최소화한 덤블 워싱 가공', '치노 팬츠·데님과 매치하면 완성되는 아메카지 무드']
+      },
+      {
+        id: 'sp-6', season: 'spring', style: 'preppy', category: 'TOP',
+        brand: 'POLO RALPH LAUREN',
+        name: '케이블 니트 코튼 브이넥 베스트',
+        discount: '10%', priceNum: 143100, price: '143,100원', origPrice: '159,000원', likes: 2650,
+        img: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '단정한 스탠다드핏', material: '피마 코튼 100%',
+        details: ['발표 수업·동아리 면접에도 손색없는 단정한 아이비리그 무드', '브이넥 숄더 라인이 목선을 길고 깔끔하게 정돈', '옥스포드 셔츠 위 레이어드 추천']
+      },
+
+      // SUMMER
+      {
+        id: 'su-1', season: 'summer', style: 'casual', category: 'TOP',
+        brand: 'MUSINSA STANDARD',
+        name: '쿨탠다드 릴렉스 크루넥 반팔 티셔츠 2팩',
+        discount: '22%', priceNum: 31000, price: '31,000원', origPrice: '39,800원', likes: 5410,
+        img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '쾌적한 릴렉스핏', material: '접촉 냉감 기능성 원단',
+        details: ['한여름 언덕길 등교에도 땀이 빠르게 건조되는 접촉 냉감 원단', '비침 없는 적당한 두께감으로 체형 결점 커버', '목 늘어남 방지 립 조직 적용']
+      },
+      {
+        id: 'su-2', season: 'summer', style: 'street', category: 'SET',
+        brand: 'THISISNEVERTHAT',
+        name: '피그먼트 다잉 로고 반팔 & 버뮤다 데님 쇼츠',
+        discount: '15%', priceNum: 112000, price: '112,000원', origPrice: '132,000원', likes: 1930,
+        img: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '박시 오버핏', material: '피그먼트 워싱 20수 코튼',
+        details: ['무릎을 살짝 덮는 트렌디한 7부 버뮤다 기장으로 비율 보정', '빈티지한 차콜 워싱 컬러로 땀 자국 걱정 최소화', '크루 삭스와 볼드한 스니커즈 매치 추천']
+      },
+      {
+        id: 'su-3', season: 'summer', style: 'innocent', category: 'TOP',
+        brand: 'STUDIO TOMBOY',
+        name: '스퀘어넥 퍼프 린넨 블라우스',
+        discount: '30%', priceNum: 69300, price: '69,300원', origPrice: '99,000원', likes: 1150,
+        img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '슬림 웨이스트핏', material: '프렌치 린넨·텐셀 혼방',
+        details: ['쇄골 라인을 우아하게 드러내는 스퀘어넥 디자인', '통기성이 뛰어난 천연 린넨 혼방으로 한여름에도 산뜻함 유지', '연청 데님이나 롱 스커트와 완벽한 조화']
+      },
+      {
+        id: 'su-4', season: 'summer', style: 'gorpcore', category: 'TOP',
+        brand: 'ARC’TERYX',
+        name: '초경량 벤틸레이션 반팔 아노락 셔츠',
+        discount: '10%', priceNum: 148000, price: '148,000원', origPrice: '165,000원', likes: 2480,
+        img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '기능성 세미 루즈핏', material: '메쉬 벤틸레이션 나일론',
+        details: ['등판 메쉬 통풍구 설계로 한여름 백팩 착용 시 땀 차는 현상 방지', '지퍼 포켓 탑재로 이어폰·학생증 분실 걱정 없는 실용성', '빠른 건조 속도의 속건성 기능 원단']
+      },
+
+      // AUTUMN
+      {
+        id: 'au-1', season: 'autumn', style: 'casual', category: 'OUTER',
+        brand: 'INSILENCE',
+        name: '비건 스웨이드 릴렉스 셔켓 (MOCHA)',
+        discount: '20%', priceNum: 95200, price: '95,200원', origPrice: '119,000원', likes: 1760,
+        img: 'https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '적당한 여유핏', material: '프리미엄 비건 스웨이드',
+        details: ['가을 캠퍼스의 낭만을 살려주는 고급스러운 모카 톤', '티셔츠 위에 가볍게 걸치기만 해도 꾸민 듯한 분위기 완성', '부드럽고 유연한 드레이프성']
+      },
+      {
+        id: 'au-2', season: 'autumn', style: 'street', category: 'OUTER',
+        brand: 'YALE',
+        name: '아치 로고 멜톤 울 바시티 자켓',
+        discount: '25%', priceNum: 119250, price: '119,250원', origPrice: '159,000원', likes: 3890,
+        img: 'https://images.unsplash.com/photo-1559551409-dadc959f76b8?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '아메리칸 오버핏', material: '울 블렌드 & 비건 레더',
+        details: ['대학 축제 및 과잠 감성을 세련되게 재해석한 바시티 자켓', '소매 배색 디테일로 상체 볼륨감 보완', '와이드 스웻팬츠와 함께 힙한 캠퍼스 룩 완성']
+      },
+      {
+        id: 'au-3', season: 'autumn', style: 'innocent', category: 'TOP',
+        brand: 'DUNST',
+        name: '캐시미어 블렌드 루즈핏 크루넥 니트',
+        discount: '15%', priceNum: 108800, price: '108,800원', origPrice: '128,000원', likes: 2210,
+        img: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '내추럴 드롭핏', material: '울 70% · 캐시미어 10%',
+        details: ['가볍지만 보온성이 뛰어나 늦가을까지 활용도 높은 프리미엄 니트', '힙을 자연스럽게 덮어주는 기장감으로 체형 커버 탁월', '슬랙스나 미디스커트 모두와 자연스럽게 어우러짐']
+      },
+      {
+        id: 'au-4', season: 'autumn', style: 'gorpcore', category: 'OUTER',
+        brand: 'PATAGONIA',
+        name: '레트로 파일 플리스 집업 자켓',
+        discount: '10%', priceNum: 161100, price: '161,100원', origPrice: '179,000원', likes: 2940,
+        img: 'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '벌룬 와이드핏', material: '리사이클 하이파일 플리스',
+        details: ['가벼운 무게 대비 뛰어난 보온력으로 아침 1교시 통학에 최적화', '하이넥 집업 디자인으로 머플러 없이도 목 보온 유지', '나일론 파라슈트 팬츠와 매치 시 고프코어 무드 극대화']
+      },
+
+      // WINTER
+      {
+        id: 'wi-1', season: 'winter', style: 'casual', category: 'OUTER',
+        brand: 'MUSINSA STANDARD',
+        name: '덕다운 푸퍼 숏 패딩 재킷',
+        discount: '20%', priceNum: 111200, price: '111,200원', origPrice: '139,000원', likes: 4620,
+        img: 'https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '볼륨 숏핏', material: '덕다운 80:20 충전재',
+        details: ['상체는 포근하고 하체는 길어 보이는 황금 비율 크롭 숏패딩', '찬바람을 막아주는 소매 이너 커프스 및 밑단 스트링 적용', '데님·코듀로이 팬츠 어디에나 어울리는 겨울 데일리 아우터']
+      },
+      {
+        id: 'wi-2', season: 'winter', style: 'innocent', category: 'OUTER',
+        brand: 'INSILENCE WOMEN',
+        name: '핸드메이드 울 발마칸 롱 코트',
+        discount: '18%', priceNum: 219000, price: '219,000원', origPrice: '268,000원', likes: 3180,
+        img: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '유려한 맥시 롱핏', material: '이태리 울 85% 이중지',
+        details: ['종강 파티, 연말 모임, 데이트룩까지 아우르는 고급스러운 실루엣', '래글런 숄더 패턴으로 어깨 각짐 없이 부드럽게 떨어지는 라인', '가벼운 착용감과 뛰어난 보온력']
+      },
+      {
+        id: 'wi-3', season: 'winter', style: 'street', category: 'OUTER',
+        brand: 'THE NORTH FACE',
+        name: '1996 에코 눕시 다운 재킷',
+        discount: '10%', priceNum: 269100, price: '269,100원', origPrice: '299,000원', likes: 6820,
+        img: 'https://images.unsplash.com/photo-1512353087810-25dfcd100962?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '빵빵한 박스 오버핏', material: '방풍 립스탑 & 구스다운',
+        details: ['한파에도 끄떡없는 700 필파워급 볼륨감과 보온성', '후드 내장형 하이넥 디자인으로 눈 오는 날에도 스타일리시하게 착용', '기모 와이드 스웻팬츠와 매치해 스트릿 감성 극대화']
+      },
+      {
+        id: 'wi-4', season: 'winter', style: 'gorpcore', category: 'OUTER',
+        brand: 'SALOMON / ARC’TERYX',
+        name: '고어텍스 3L 하드쉘 방풍 자켓',
+        discount: '12%', priceNum: 278000, price: '278,000원', origPrice: '316,000원', likes: 2140,
+        img: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80',
+        fitFeel: '테크니컬 레이어드핏', material: '3레이어 방풍·투습 쉘',
+        details: ['눈·비·칼바람을 완벽 차단하는 3레이어 방풍 쉘', '실내 난방이 강한 강의실에서는 아우터만 벗어 온도 조절 용이', '경량 패딩이나 플리스와 레이어드하기 최적화된 패턴']
+      }
+    ];
+
+    /* 3. INITIAL COMMUNITY REVIEWS */
+    let communityReviews = [
+      {
+        id: 101,
+        nickname: '경영학과_173',
+        height: 173,
+        weight: 66,
+        season: 'spring',
+        style: 'casual',
+        itemRef: 'MUSINSA STANDARD · 릴렉스드 옥스포드 셔츠 & 와이드 데님 셋업',
+        text: '저랑 스펙 비슷하신 분들 무조건 L사이즈 가세요! 어깨선 딱 예쁘게 떨어지고 전공책 백팩 메도 구김이 별로 안 가서 개강룩으로 최고입니다.',
+        likes: 18,
+        liked: false,
+        time: '2시간 전'
+      },
+      {
+        id: 102,
+        nickname: '미대언니_162',
+        height: 162,
+        weight: 49,
+        season: 'spring',
+        style: 'innocent',
+        itemRef: 'SINOON · 소프트 파스텔 부클 크롭 가디건',
+        text: '키 160대 초반이라 기장 걱정했는데 크롭 기장이라 다리 진짜 길어 보여요! 벚꽃 필 때 동기들이 어디 거냐고 다 물어봤어요 ㅎㅎ',
+        likes: 24,
+        liked: false,
+        time: '5시간 전'
+      },
+      {
+        id: 103,
+        nickname: '체대생_고프코어',
+        height: 181,
+        weight: 78,
+        season: 'autumn',
+        style: 'gorpcore',
+        itemRef: 'THE NORTH FACE · 노벨티 립스탑 윈드브레이커 자켓',
+        text: '골격이 좀 있는 편인데 XL 가니까 넉넉하고 밑단 스트링 조이면 핏이 완전 살아납니다. 비 오는 날 통학할 때 진짜 편해요.',
+        likes: 14,
+        liked: false,
+        time: '어제'
+      },
+      {
+        id: 104,
+        nickname: '컴공_스트릿러버',
+        height: 175,
+        weight: 68,
+        season: 'winter',
+        style: 'street',
+        itemRef: 'THE NORTH FACE · 1996 에코 눕시 다운 재킷',
+        text: '밤샘 코딩하고 아침 1교시 갈 때 이거 하나면 패딩 안에 반팔만 입어도 땀 납니다. 핏이 빵빵해서 와이드 팬츠랑 찰떡!',
+        likes: 31,
+        liked: false,
+        time: '2일 전'
+      }
+    ];
+
+    /* 4. iOS HAPTIC TICK SOUND */
+    let audioCtx = null;
+    function playWheelTick() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.018);
+
+        gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.018);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.02);
+      } catch (e) {}
+    }
+
+    /* 5. INITIALIZATION & iOS 3D WHEEL PICKER */
+    document.addEventListener('DOMContentLoaded', () => {
+      initWheel('heightWheel', 145, 200, state.height, 'cm', (val) => {
+        state.height = val;
+        updateSpecAnalysis();
+      });
+
+      initWheel('weightWheel', 38, 120, state.weight, 'kg', (val) => {
+        state.weight = val;
+        updateSpecAnalysis();
+      });
+
+      document.querySelector(`.season-card[data-season="${state.season}"]`).classList.add('selected');
+      document.querySelector(`.style-card[data-style="${state.style}"]`).classList.add('selected');
+      updateTopPills();
+      updateSpecAnalysis();
+      renderOutfits();
+      renderReviews();
+    });
+
+    function initWheel(elementId, min, max, initialValue, unit, onChange) {
+      const container = document.getElementById(elementId);
+      const itemHeight = 44;
+      container.innerHTML = '';
+
+      for (let val = min; val <= max; val++) {
+        const div = document.createElement('div');
+        div.className = 'wheel-item';
+        div.dataset.value = val;
+        div.textContent = `${val} ${unit}`;
+        div.onclick = () => {
+          container.scrollTo({
+            top: (val - min) * itemHeight,
+            behavior: 'smooth'
+          });
+        };
+        container.appendChild(div);
+      }
+
+      let lastIndex = initialValue - min;
+
+      requestAnimationFrame(() => {
+        container.scrollTop = lastIndex * itemHeight;
+        applyWheel3DEffect(container, min, itemHeight, onChange, false);
+      });
+
+      let scrollTimeout;
+      container.addEventListener('scroll', () => {
+        const currentIndex = Math.round(container.scrollTop / itemHeight);
+        if (currentIndex !== lastIndex) {
+          lastIndex = currentIndex;
+          playWheelTick();
+        }
+
+        applyWheel3DEffect(container, min, itemHeight, onChange, true);
+
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          const clamped = Math.max(0, Math.min(max - min, Math.round(container.scrollTop / itemHeight)));
+          container.scrollTo({
+            top: clamped * itemHeight,
+            behavior: 'smooth'
+          });
+        }, 85);
+      }, { passive: true });
+    }
+
+    function applyWheel3DEffect(container, min, itemHeight, onChange, triggerChange) {
+      const scrollPos = container.scrollTop;
+      const centerIndex = scrollPos / itemHeight;
+      const roundedIndex = Math.round(centerIndex);
+      const items = container.querySelectorAll('.wheel-item');
+
+      items.forEach((item, idx) => {
+        const offset = idx - centerIndex;
+        const absOffset = Math.abs(offset);
+
+        if (absOffset > 3.2) {
+          item.style.opacity = '0';
+          return;
+        }
+
+        const rotateX = Math.max(-65, Math.min(65, -offset * 22));
+        const scale = Math.max(0.76, 1 - absOffset * 0.08);
+        const opacity = Math.max(0.2, 1 - absOffset * 0.28);
+
+        item.style.transform = `rotateX(${rotateX}deg) scale(${scale})`;
+        item.style.opacity = opacity;
+
+        if (idx === roundedIndex) {
+          item.classList.add('selected');
+        } else {
+          item.classList.remove('selected');
+        }
+      });
+
+      if (triggerChange && items[roundedIndex]) {
+        onChange(min + roundedIndex);
+      }
+    }
+
+    /* 6. STEP NAVIGATION & SELECTIONS */
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll('.step-section').forEach((sec, idx) => {
+        sec.classList.toggle('active', idx + 1 === stepNum);
+      });
+
+      for (let i = 1; i <= 4; i++) {
+        const navBtn = document.getElementById(`stepNav${i}`);
+        if (navBtn) {
+          navBtn.classList.toggle('active', i === stepNum);
+        }
+      }
+
+      const progressFill = document.getElementById('progressLineFill');
+      if (progressFill) {
+        progressFill.style.width = `${stepNum * 25}%`;
+      }
+
+      if (stepNum === 4) {
+        renderOutfits();
+        renderReviews();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectSeason(season) {
+      state.season = season;
+      document.querySelectorAll('.season-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.season === season);
+      });
+      updateTopPills();
+      setTimeout(() => goToStep(2), 240);
+    }
+
+    function selectGender(gender) {
+      state.gender = gender;
+      document.querySelectorAll('.gender-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.gender === gender);
+      });
+      updateSpecAnalysis();
+    }
+
+    function selectStyle(style) {
+      state.style = style;
+      document.querySelectorAll('.style-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.style === style);
+      });
+      updateTopPills();
+      showToast(`'${styleLabels[style]}' 무드로 스토어가 필터링됩니다.`);
+    }
+
+    function updateTopPills() {
+      const sInfo = seasonLabels[state.season];
+      const topSummary = document.getElementById('topSpecSummary');
+      if (topSummary) {
+        topSummary.textContent = `${sInfo.kr} · ${state.height}cm / ${state.weight}kg · #${styleLabels[state.style]}`;
+      }
+
+      const composerBadge = document.getElementById('composerSpecBadge');
+      if (composerBadge) {
+        composerBadge.textContent = `내 스펙: ${state.height}cm · ${state.weight}kg · ${styleLabels[state.style]}`;
+      }
+    }
+
+    /* 7. REALISTIC HUMAN SILHOUETTE MORPHING */
+    function updateSpecAnalysis() {
+      updateTopPills();
+      const h = state.height;
+      const w = state.weight;
+      const bmi = w / Math.pow(h / 100, 2);
+
+      const hRatio = Math.max(0, Math.min(1, (h - 145) / 55));
+      const wRatio = Math.max(0, Math.min(1, (bmi - 16) / 14));
+
+      let shoulderBase = 21;
+      let waistBase = 13.5;
+      let hipBase = 17.5;
+
+      if (state.gender === 'male') {
+        shoulderBase = 24.5;
+        waistBase = 15.5;
+        hipBase = 17.0;
+      } else if (state.gender === 'female') {
+        shoulderBase = 18.5;
+        waistBase = 11.8;
+        hipBase = 18.8;
+      }
+
+      const shoulderHalf = shoulderBase + wRatio * 9.5;
+      const waistHalf = waistBase + wRatio * 10.5;
+      const hipHalf = hipBase + wRatio * 9.5;
+
+      const footY = 192;
+      const totalHeightPx = 126 + hRatio * 44;
+      const headY = footY - totalHeightPx;
+      const shoulderY = headY + 19;
+      const waistY = shoulderY + (totalHeightPx * 0.27);
+      const hipY = shoulderY + (totalHeightPx * 0.42);
+      const handY = hipY + (totalHeightPx * 0.14);
+
+      const headEl = document.getElementById('svgHead');
+      const neckEl = document.getElementById('svgNeck');
+      if (headEl && neckEl) {
+        headEl.setAttribute('cy', headY);
+        neckEl.setAttribute('d', `M70.5 ${headY + 9} L79.5 ${headY + 9} L81 ${shoulderY + 2} L69 ${shoulderY + 2} Z`);
+
+        const torsoD = `
+          M ${75 - shoulderHalf} ${shoulderY + 3}
+          Q 75 ${shoulderY - 2}, ${75 + shoulderHalf} ${shoulderY + 3}
+          C ${75 + shoulderHalf + 1} ${shoulderY + 14}, ${75 + waistHalf} ${waistY - 6}, ${75 + waistHalf} ${waistY}
+          C ${75 + waistHalf} ${waistY + 8}, ${75 + hipHalf} ${hipY - 6}, ${75 + hipHalf} ${hipY}
+          L ${75 - hipHalf} ${hipY}
+          C ${75 - hipHalf} ${hipY - 6}, ${75 - waistHalf} ${waistY + 8}, ${75 - waistHalf} ${waistY}
+          C ${75 - waistHalf} ${waistY - 6}, ${75 - shoulderHalf - 1} ${shoulderY + 14}, ${75 - shoulderHalf} ${shoulderY + 3}
+          Z
+        `;
+        document.getElementById('svgTorsoPath').setAttribute('d', torsoD);
+
+        const armStroke = (7.2 + wRatio * 4.5).toFixed(1);
+        const leftArmEl = document.getElementById('svgLeftArmPath');
+        const rightArmEl = document.getElementById('svgRightArmPath');
+        leftArmEl.setAttribute('stroke-width', armStroke);
+        rightArmEl.setAttribute('stroke-width', armStroke);
+        leftArmEl.setAttribute('d', `M ${75 - shoulderHalf - 2} ${shoulderY + 5} Q ${75 - shoulderHalf - 7} ${(shoulderY + handY) / 2}, ${75 - hipHalf - 5} ${handY}`);
+        rightArmEl.setAttribute('d', `M ${75 + shoulderHalf + 2} ${shoulderY + 5} Q ${75 + shoulderHalf + 7} ${(shoulderY + handY) / 2}, ${75 + hipHalf + 5} ${handY}`);
+
+        const legStroke = (8.8 + wRatio * 5.2).toFixed(1);
+        const legSpread = Math.max(8, hipHalf * 0.52);
+        const leftLegEl = document.getElementById('svgLeftLegPath');
+        const rightLegEl = document.getElementById('svgRightLegPath');
+        leftLegEl.setAttribute('stroke-width', legStroke);
+        rightLegEl.setAttribute('stroke-width', legStroke);
+        leftLegEl.setAttribute('d', `M ${75 - legSpread} ${hipY - 2} L ${75 - legSpread - 1.5} ${footY}`);
+        rightLegEl.setAttribute('d', `M ${75 + legSpread} ${hipY - 2} L ${75 + legSpread + 1.5} ${footY}`);
+
+        document.getElementById('svgShadow').setAttribute('rx', (22 + wRatio * 12).toFixed(1));
+      }
+
+      let bodyType = '표준 밸런스 체형';
+      let advice = '세미 오버핏 상의와 스트레이트 팬츠 조합이 가장 비율이 좋아 보이는 황금 밸런스 체형입니다.';
+
+      if (bmi < 19.5) {
+        bodyType = '슬림 · 여리여리 체형';
+        advice = '탄탄한 헤비웨이트 원단이나 레이어드 스타일을 활용하면 어깨와 상체 볼륨감을 멋스럽게 보완할 수 있어요.';
+      } else if (bmi >= 24.5) {
+        bodyType = '탄탄 · 볼륨 체형';
+        advice = '드롭숄더 루즈핏 상의와 턱(Tuck) 디테일이 들어간 와이드 팬츠를 매치하면 깔끔하고 세련된 실루엣이 살아납니다.';
+      } else if (h >= 178) {
+        bodyType = '장신 · 롱실루엣 체형';
+        advice = '총장이 넉넉한 릴렉스 핏이나 롱 아우터, 와이드 풀기장 팬츠를 선택하면 시원시원한 캠퍼스 룩을 완성할 수 있어요.';
+      } else if (h <= 163) {
+        bodyType = '아담 · 비율 강조 체형';
+        advice = '세미 크롭 기장의 상의와 하이웨이스트 팬츠를 매치하면 시선이 위로 올라가 다리가 훨씬 길어 보입니다.';
+      }
+
+      document.getElementById('specSummaryBadge').textContent = `${h}cm · ${w}kg`;
+      document.getElementById('bodyTypeBadge').textContent = bodyType;
+      document.getElementById('fitAdviceText').textContent = advice;
+    }
+
+    function getRecommendedSize(height, weight) {
+      const score = (height - 150) * 0.6 + (weight - 45) * 0.8;
+      if (score < 16) return 'S (90)';
+      if (score < 28) return 'M (95)';
+      if (score < 40) return 'L (100)';
+      return 'XL (105)';
+    }
+
+    /* 8. REAL FASHION STORE PRODUCT GRID + CATEGORY & SORT */
+    function filterCategory(cat) {
+      state.categoryFilter = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderOutfits();
+    }
+
+    function renderOutfits() {
+      const grid = document.getElementById('outfitGrid');
+      const brandQuery = document.getElementById('brandSearchInput').value.trim().toLowerCase();
+      const wishQuery = document.getElementById('wishDescInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+
+      const sInfo = seasonLabels[state.season];
+      document.getElementById('resultTitle').textContent =
+        `${sInfo.name} · ${styleLabels[state.style]} SELECTION`;
+      document.getElementById('resultSubtitle').textContent =
+        `내 스펙(${state.height}cm / ${state.weight}kg) 기준 추천 사이즈 ${getRecommendedSize(state.height, state.weight)}가 자동 매칭되었습니다.`;
+
+      let combined = [...state.customCreatedItems, ...outfitCatalog];
+
+      let filtered = combined.filter(item => {
+        if (item.isCustom) return true;
+
+        if (state.categoryFilter !== 'ALL' && item.category !== state.categoryFilter) {
+          return false;
+        }
+
+        const matchesSearchBrand = !brandQuery || item.brand.toLowerCase().includes(brandQuery);
+        const searchableText = `${item.name} ${item.fitFeel} ${item.material} ${item.details.join(' ')}`.toLowerCase();
+        const matchesWishText = !wishQuery || wishQuery.split(/\s+/).some(word => searchableText.includes(word));
+
+        if (brandQuery || wishQuery) {
+          return matchesSearchBrand && matchesWishText;
+        }
+
+        return item.season === state.season;
+      });
+
+      // 정렬 로직
+      if (sortBy === 'match') {
+        filtered.sort((a, b) => {
+          const aMatch = (a.isCustom ? 2 : 0) + (a.style === state.style ? 1 : 0);
+          const bMatch = (b.isCustom ? 2 : 0) + (b.style === state.style ? 1 : 0);
+          return bMatch - aMatch;
+        });
+      } else if (sortBy === 'popular') {
+        filtered.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+      } else if (sortBy === 'priceAsc') {
+        filtered.sort((a, b) => (a.priceNum || 0) - (b.priceNum || 0));
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; background:#FAFAFA; border:1px dashed #D4D4D8; border-radius:12px; padding:36px 20px; text-align:center;">
+            <div style="font-weight:900; font-size:1.05rem; margin-bottom:6px;">조건에 맞는 상품이 없습니다</div>
+            <p style="font-size:0.84rem; color:#666; margin-bottom:16px;">
+              오른쪽 <strong>'+ 내 조건 상품 생성'</strong> 버튼을 누르면<br/>적어주신 브랜드와 스타일 설명으로 맞춤 코디 카드를 만들어 드려요.
+            </p>
+            <button class="btn btn-accent" onclick="createCustomWishCard()">+ 적은 내용으로 맞춤 상품 생성하기</button>
+          </div>
+        `;
+        return;
+      }
+
+      const recSize = getRecommendedSize(state.height, state.weight);
+
+      grid.innerHTML = filtered.map(item => {
+        const isPicked = state.pickedOutfitId === item.id;
+        const badgeText = item.isCustom
+          ? 'CUSTOM PICK'
+          : (item.style === state.style ? 'MY MOOD BEST' : 'SEASON PICK');
+
+        return `
+          <article class="product-card ${isPicked ? 'picked' : ''}" onclick="openDetailModal('${item.id}')">
+            <div class="product-thumb-box">
+              <img
+                class="product-photo"
+                src="${item.img}"
+                alt="${escapeHtml(item.name)}"
+                onerror="this.src='https://placehold.co/600x800/F4F4F5/111111?text=${encodeURIComponent(item.brand)}'"
+              />
+              <span class="product-badge-top">${badgeText}</span>
+              <button
+                type="button"
+                class="product-wish-btn ${isPicked ? 'saved' : ''}"
+                title="위시리스트 저장"
+                onclick="event.stopPropagation(); togglePickOutfit('${item.id}')"
+              >
+                ${isPicked ? '♥' : '♡'}
+              </button>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">${escapeHtml(item.brand)}</div>
+              <h4 class="product-name">${escapeHtml(item.name)}</h4>
+              <div class="product-price-row">
+                <span class="discount-rate">${escapeHtml(item.discount || 'NEW')}</span>
+                <span class="final-price">${escapeHtml(item.price)}</span>
+              </div>
+              <div class="product-fit-chip">
+                추천 ${recSize} · ${escapeHtml(item.fitFeel)}
+              </div>
+              <div class="product-stats">
+                <span>♥ ${(item.likes || 120).toLocaleString()}</span>
+                <span>•</span>
+                <span>스펙 리뷰 다수</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyCustomSearch() {
+      renderOutfits();
+    }
+
+    function quickFillBrand(brandName) {
+      const input = document.getElementById('brandSearchInput');
+      input.value = brandName;
+      renderOutfits();
+      showToast(`'${brandName}' 브랜드 필터가 적용되었습니다.`);
+    }
+
+    function createCustomWishCard() {
+      const brandVal = document.getElementById('brandSearchInput').value.trim();
+      const wishVal = document.getElementById('wishDescInput').value.trim();
+
+      if (!brandVal && !wishVal) {
+        showToast('원하는 브랜드나 의류 특징을 먼저 입력해주세요!');
+        document.getElementById('wishDescInput').focus();
+        return;
+      }
+
+      const customItem = {
+        id: 'custom-' + Date.now(),
+        isCustom: true,
+        season: state.season,
+        style: state.style,
+        category: 'SET',
+        brand: (brandVal || `${styleLabels[state.style]} STUDIO`).toUpperCase(),
+        name: wishVal || `${brandVal} ${seasonLabels[state.season].kr} 시즌 큐레이션 아이템`,
+        discount: 'CUSTOM',
+        priceNum: 89000,
+        price: '맞춤 셀렉션 제안',
+        origPrice: '',
+        likes: 1,
+        img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80',
+        fitFeel: state.height >= 176 ? '세미 오버핏' : '비율 보정 레귤러핏',
+        material: `${seasonLabels[state.season].kr} 시즌 최적화 원단`,
+        details: [
+          `요청 키워드 반영: "${wishVal || brandVal}"`,
+          `내 신체 스펙(${state.height}cm / ${state.weight}kg) 기준 기장·품 밸런스 최적화`,
+          `${seasonLabels[state.season].kr}(${seasonLabels[state.season].temp}) 날씨에 쾌적하게 착용 가능한 스타일`
+        ]
+      };
+
+      state.customCreatedItems.unshift(customItem);
+      state.pickedOutfitId = customItem.id;
+      renderOutfits();
+      showToast('나만의 맞춤 요청 상품이 스토어 상단에 추가되었습니다!');
+    }
+
+    function resetSearchFilters() {
+      document.getElementById('brandSearchInput').value = '';
+      document.getElementById('wishDescInput').value = '';
+      state.categoryFilter = 'ALL';
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === 'ALL');
+      });
+      renderOutfits();
+      showToast('검색 및 필터가 초기화되었습니다.');
+    }
+
+    function togglePickOutfit(id) {
+      state.pickedOutfitId = (state.pickedOutfitId === id) ? null : id;
+      renderOutfits();
+      if (state.pickedOutfitId) {
+        showToast('위시리스트에 담겼습니다! 하단 리뷰 라운지에서 공유해보세요.');
+      }
+    }
+
+    /* 9. PRODUCT DETAIL PAGE (PDP) MODAL WITH DYNAMIC SIZE TABLE */
+    function openDetailModal(id) {
+      const allItems = [...state.customCreatedItems, ...outfitCatalog];
+      const item = allItems.find(x => x.id === id);
+      if (!item) return;
+
+      state.activeModalItem = item;
+      const recSize = getRecommendedSize(state.height, state.weight);
+
+      document.getElementById('modalBrand').textContent = item.brand;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalVisual').innerHTML = `
+        <img src="${item.img}" alt="${escapeHtml(item.name)}" />
+      `;
+
+      document.getElementById('modalDiscount').textContent = item.discount || 'NEW';
+      document.getElementById('modalPrice').textContent = item.price;
+      document.getElementById('modalOrigPrice').textContent = item.origPrice || '';
+
+      document.getElementById('modalRecBadge').textContent =
+        `${state.height}cm · ${state.weight}kg 추천 사이즈: ${recSize}`;
+      document.getElementById('modalFitSub').textContent =
+        `${item.fitFeel} · 소재: ${item.material} · 적정 기온 ${seasonLabels[item.season].temp}`;
+
+      // 내 스펙 추천 사이즈가 하이라이트되는 실측 사이즈표
+      const sizes = [
+        { label: 'S (90)', length: 65, shoulder: 46, chest: 53 },
+        { label: 'M (95)', length: 68, shoulder: 49, chest: 56 },
+        { label: 'L (100)', length: 71, shoulder: 52, chest: 59 },
+        { label: 'XL (105)', length: 74, shoulder: 55, chest: 62 }
+      ];
+
+      document.getElementById('modalSizeTable').innerHTML = `
+        <thead>
+          <tr>
+            <th>사이즈</th>
+            <th>총장</th>
+            <th>어깨너비</th>
+            <th>가슴단면</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sizes.map(s => `
+            <tr class="${s.label === recSize ? 'rec-row' : ''}">
+              <td>${s.label} ${s.label === recSize ? '(추천)' : ''}</td>
+              <td>${s.length}</td>
+              <td>${s.shoulder}</td>
+              <td>${s.chest}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      const listEl = document.getElementById('modalDetailsList');
+      listEl.innerHTML = item.details.map(d => `<li>${escapeHtml(d)}</li>`).join('');
+
+      const pickBtn = document.getElementById('modalSelectBtn');
+      const isPicked = state.pickedOutfitId === item.id;
+      pickBtn.textContent = isPicked ? '♥ 위시리스트에 담긴 상품입니다' : '♥ 위시리스트 담고 스펙 리뷰 공유하기';
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal(e) {
+      if (!e || e.target.id === 'detailModal') {
+        document.getElementById('detailModal').classList.remove('open');
+      }
+    }
+
+    function togglePickFromModal() {
+      if (!state.activeModalItem) return;
+      togglePickOutfit(state.activeModalItem.id);
+      closeDetailModal();
+      const reviewInput = document.getElementById('reviewContent');
+      reviewInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      reviewInput.focus();
+    }
+
+    /* 10. COMMUNITY SHARE & SPEC-MATCHED REVIEWS */
+    function filterReviews(filterType) {
+      state.reviewFilter = filterType;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.filter === filterType);
+      });
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const feed = document.getElementById('reviewFeed');
+      let list = [...communityReviews];
+
+      if (state.reviewFilter === 'spec') {
+        list = list.filter(r => Math.abs(r.height - state.height) <= 5 && Math.abs(r.weight - state.weight) <= 6);
+      } else if (state.reviewFilter === 'style') {
+        list = list.filter(r => r.style === state.style);
+      }
+
+      if (list.length === 0) {
+        feed.innerHTML = `
+          <div style="grid-column:1/-1; background:#FAFAFA; border:1px solid #E8E8E8; border-radius:10px; padding:28px; text-align:center; color:#666;">
+            아직 해당 조건의 리뷰가 없습니다. 위 입력창에서 첫 번째로 내 스펙 코디를 공유해보세요!
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = list.map(rev => {
+        const isSimilarSpec = Math.abs(rev.height - state.height) <= 5 && Math.abs(rev.weight - state.weight) <= 6;
+        const isSameStyle = rev.style === state.style;
+
+        let matchBadgeHtml = '';
+        if (isSimilarSpec && isSameStyle) {
+          matchBadgeHtml = `<span class="match-pill" style="background:#FFF1F0; color:#FF3B30;">🔥 스펙·취향 일치</span>`;
+        } else if (isSimilarSpec) {
+          matchBadgeHtml = `<span class="match-pill">📏 비슷한 스펙 (±5cm)</span>`;
+        } else if (isSameStyle) {
+          matchBadgeHtml = `<span class="match-pill">🎨 같은 취향</span>`;
+        }
+
+        return `
+          <div class="review-card ${isSimilarSpec ? 'similar-spec' : ''}">
+            <div>
+              <div class="review-meta">
+                <div class="reviewer-info">
+                  <div class="avatar-circle">${escapeHtml(rev.nickname.slice(0, 1))}</div>
+                  <div>
+                    <div class="reviewer-name">${escapeHtml(rev.nickname)}</div>
+                    <div class="reviewer-spec">${rev.height}cm · ${rev.weight}kg · #${styleLabels[rev.style] || '캐주얼'}</div>
+                  </div>
+                </div>
+                ${matchBadgeHtml}
+              </div>
+
+              <div class="review-item-ref" style="margin-top:10px;">
+                착용 상품: ${escapeHtml(rev.itemRef)}
+              </div>
+
+              <p class="review-text" style="margin-top:10px;">${escapeHtml(rev.text)}</p>
+            </div>
+
+            <div class="review-actions">
+              <span>${rev.time}</span>
+              <button type="button" class="like-btn ${rev.liked ? 'liked' : ''}" onclick="toggleLikeReview(${rev.id})">
+                ${rev.liked ? '♥' : '♡'} 도움돼요 ${rev.likes}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitReview() {
+      const nickInput = document.getElementById('reviewNickname');
+      const contentInput = document.getElementById('reviewContent');
+
+      const nickname = nickInput.value.trim() || `캠퍼스룩_${state.height}`;
+      const text = contentInput.value.trim();
+
+      if (!text) {
+        showToast('공유할 리뷰나 코디 한줄평을 입력해주세요!');
+        contentInput.focus();
+        return;
+      }
+
+      const allItems = [...state.customCreatedItems, ...outfitCatalog];
+      const pickedItem = allItems.find(i => i.id === state.pickedOutfitId);
+      const itemRef = pickedItem
+        ? `${pickedItem.brand} · ${pickedItem.name}`
+        : `${seasonLabels[state.season].kr} 시즌 · ${styleLabels[state.style]} 추천 코디`;
+
+      communityReviews.unshift({
+        id: Date.now(),
+        nickname,
+        height: state.height,
+        weight: state.weight,
+        season: state.season,
+        style: state.style,
+        itemRef,
+        text,
+        likes: 1,
+        liked: true,
+        time: '방금 전'
+      });
+
+      contentInput.value = '';
+      renderReviews();
+      showToast('같은 스펙 & 취향 학우들에게 실착 리뷰가 등록되었습니다!');
+    }
+
+    function toggleLikeReview(id) {
+      const target = communityReviews.find(r => r.id === id);
+      if (!target) return;
+      target.liked = !target.liked;
+      target.likes += target.liked ? 1 : -1;
+      renderReviews();
+    }
+
+    /* 11. UTILITIES */
+    function showToast(message) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
